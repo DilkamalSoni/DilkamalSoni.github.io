@@ -32,7 +32,7 @@
     --body:      'DM Sans', sans-serif;
   }
 
-  html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 80px; }
 
   body {
     background: var(--bg);
@@ -311,8 +311,8 @@
   /* ── ABOUT ── */
   #about .about-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 80px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 80px);
     max-width: 1400px;
   }
 
@@ -381,7 +381,7 @@
     border: 1px solid var(--border);
     padding: 40px;
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 48px;
     transition: border-color 0.3s, background 0.3s;
     position: relative;
@@ -713,7 +713,7 @@
   .cad-open:hover { border-color: var(--accent); color: var(--accent2); background: var(--accent-dim); }
   .cad-timeline { margin-top: 30px; position: relative; padding-top: 22px; }
   .cad-timeline::before { content: ''; position: absolute; top: 30px; left: 0; right: 0; height: 1px; background: var(--border2); }
-  .cad-thumbs { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 10px; position: relative; }
+  .cad-thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 10px; position: relative; }
   .cad-thumb { position: relative; border: 1px solid var(--border); background: var(--bg2); padding: 7px; text-align: left; cursor: pointer !important; transition: border-color .25s, transform .25s, background .25s; }
   .cad-thumb::before { content: ''; position: absolute; top: -4px; left: 12px; width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; background: var(--bg); z-index: 1; }
   .cad-thumb:hover, .cad-thumb.active { border-color: var(--accent); background: var(--accent-dim); transform: translateY(-3px); }
@@ -727,8 +727,8 @@
   #experience .exp-grid {
     max-width: 1500px;
     display: grid;
-    grid-template-columns: 1fr 2.5fr;
-    gap: 80px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    gap: clamp(32px, 5vw, 80px);
   }
 
   .exp-sidebar {
@@ -833,7 +833,7 @@
   }
   #references .ref-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 16px;
     max-width: 1400px;
     margin: 0 auto;
@@ -943,7 +943,10 @@
 
   /* ── CUSTOM CURSOR ── */
   @media (pointer: fine){
-  * { cursor: none !important; }
+	body.custom-cursor-enabled,
+    body.custom-cursor-enabled  * { 
+		cursor: none !important; 
+	}
   }
 
   #cursor {
@@ -956,9 +959,6 @@
 	transition: opacity .15s ease;
   }
 	
-  @media (pointer: fine){
-  * { cursor: none !important; }
-  }
   .reveal {
     opacity: 0;
     transform: translateY(24px);
@@ -1046,14 +1046,33 @@
   .nav-mobile-menu a:last-child { border-bottom: none; }
   .nav-mobile-menu a:hover { color: var(--text); }
 
+  /* ── COMPACT NAVIGATION ── */
+  @media (max-width: 1100px) {
+    .nav-links {
+      display: none;
+    }
+
+    .nav-hamburger {
+      display: flex;
+    }
+  }
+  
+  /* ── TABLET AND SMALL DESKTOP ── */
+  @media (min-width: 769px) and (max-width: 1200px) {
+    .hero-stats {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: 500px;
+      margin-top: 40px;
+    }
+  }
+	
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
    /* Base size handled now */
 	  
-    nav { padding: 0 20px; }
-    .nav-links { display: none; }
-	.nav-hamburger { display: flex; }
-	  
+    nav { padding: 0 20px; }	  
     #hero { padding: 90px 20px 60px; }
     section { padding: 72px 20px; }
     footer { padding: 20px; }
@@ -1106,7 +1125,6 @@
     .cad-slide { padding: 28px 24px 54px; }
     .cad-slide img { height: 220px; }
     .cad-detail { padding: 8px 0 0; }
-    .cad-thumbs { grid-template-columns: repeat(3, 1fr); }
   }
 
 	@media (max-width: 480px) {
@@ -1116,6 +1134,30 @@
     .project-card { padding: 18px; }
     .stat-row { padding: 12px 16px; }
   }
+	 /* ── PREVENT GRID CONTENT OVERFLOW ── */
+  #about .about-grid > *,
+  #experience .exp-grid > *,
+  #references .ref-grid > *,
+  .project-card > *,
+  .cad-feature > * {
+    min-width: 0;
+  }
+	
+ /* ── REDUCED MOTION ACCESSIBILITY ── */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+	
 </style>
 </head>
 <body>
@@ -1168,7 +1210,7 @@
 
   <div class="hero-cta">
     <a href="#projects" class="btn-primary">View Projects ↓</a>
-    <a href="https://linkedin.com/in/dilkamal-soni" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+    <a href="https://linkedin.com/in/dilkamal-soni" target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn ↗</a>
   </div>
 
   <div class="hero-stats">
@@ -1328,7 +1370,7 @@ became systems.</h2>
 
   <div class="projects-list">
 
-    <!-- Project 1: BLDC (Coming Soon) -->
+    <!-- Project 1: BLDC (In Progress) -->
     <div class="project-card featured reveal">
       <div class="project-meta">
         <div class="project-index">01</div>
@@ -1349,20 +1391,22 @@ became systems.</h2>
         <div class="project-desc">
 		  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
 		    <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(59,130,246,0.3);padding:6px 14px;background:rgba(59,130,246,0.06);">
-		      Coming Soon
+		      In Progress
 		    </span>
 		  </div>
 		
 		  <p>
-		    Designing and building a reaction-torque dynamometer to characterize BLDC motor efficiency across the torque-speed envelope, with core loss analysis and FEMM material comparison to follow.
+		    Building an Arduino-based testbench to map torque, speed and efficiency for a drone-class BLDC motor; with core loss analysis and FEMM material comparison to follow.
 		  </p>
 		
 		  <p>
-		    Currently in the mechanical design phase: the motor mount has gone through two FEA-validated iterations, including catching and correcting an invalid material property in FreeCAD's default PLA library before trusting the stress results. Load case refinement such as motor weight, propeller thrust, and proper reaction-torque loading is in progress ahead of a powered test run.
+		    A first prototype tested torque transfer but couldn't capture torque and RPM together, which led me to prony brake dynamometers and a redesigned pivoting-arm rig (v3). 
+			v3 is fully modelled in SolidWorks, including a CAD assembly of the base, load cell, pivot arm, motor cradle and sensors, and both printed parts have been analysed under thrust and reaction loads using documented, cited PLA properties. 
+			ESC control and load-cell sensing work; INA226 power measurement and RPM sensing are being integrated ahead of powered test runs.
 		  </p>
 		
 		  <p>
-		    Full DFX log, efficiency data, and FEMM results to follow as the build progresses.
+		    DFX log is available for futher review of current progress; efficiency data, and FEMM results to follow as the build progresses.
 		  </p>
 		</div>
 		<a
@@ -1604,7 +1648,7 @@ became systems.</h2>
           <li>Managed execution of 200+ high-value projects across Toronto, Calgary, and Vancouver, overseeing contracts worth $5M+</li>
           <li>Led 15+ process improvement initiatives across multidisciplinary teams, cutting contract approval lead time by 18% and boosting invoice value by 177% over three quarters</li>
           <li>Automated project documentation, reducing turnaround time by 16% and improving overall delivery efficiency</li>
-          <li>Coordinated with 4 OEM contractors under NDA on the Metrolinx/TTC railway extension; 20+ elevators and 20+ escalators across 4 stations</li>
+          <li>Coordinated with 4 OEM contractors on the Metrolinx/TTC railway extension; 20+ elevators and 20+ escalators across 4 stations</li>
           <li>Managed design deliverables for luxury high-rise development with 30+ elevators and 4 escalators across twin towers (~$1B total project value)</li>
           <li>Led design reviews, manufacturability analysis, cost estimation, and technical specifications ensuring timely project delivery</li>
         </ul>
@@ -1707,7 +1751,7 @@ became systems.</h2>
     in Melbourne. Always happy to talk motors, systems, or interesting engineering problems.
   </p>
   <div class="contact-links">
-    <a href="https://linkedin.com/in/dilkamal-soni" target="_blank" class="btn-primary">LinkedIn ↗</a>
+    <a href="https://linkedin.com/in/dilkamal-soni" target="_blank" rel="noopener noreferrer" class="btn-primary">LinkedIn ↗</a>
   </div>
 </section>
 
@@ -1718,14 +1762,14 @@ became systems.</h2>
 </footer>
 	
 <!-- LIGHTBOX -->
-<div id="lightbox">
-  <img id="lightbox-img" src="" alt="">
-  <div id="lightbox-caption"></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Project image gallery">
+  <img id="lightbox-img" src="" alt="Expanded project image">
+  <div id="lightbox-caption" aria-live="polite"></div>
   <div id="lightbox-controls">
-    <button class="lb-btn" id="lb-prev">← prev</button>
+    <button class="lb-btn" id="lb-prev" aria-live="Previous Image">← prev</button>
     <span id="lightbox-counter">1 / 6</span>
-    <button class="lb-btn" id="lb-next">next →</button>
-    <button class="lb-btn" id="lb-close">close ✕</button>
+    <button class="lb-btn" id="lb-next" aria-live="Next Image">next →</button>
+    <button class="lb-btn" id="lb-close" aria-live="Close Gallery">close ✕</button>
   </div>
 </div>
 
@@ -1741,7 +1785,7 @@ became systems.</h2>
     <line x1="8"  y1="0" x2="30"  y2="0" stroke="#7bc4ff" stroke-width="1.2" opacity="0.5"/>
     <line x1="0" y1="-30" x2="0" y2="-8" stroke="#7bc4ff" stroke-width="1.2" opacity="0.5"/>
     <line x1="0" y1="8"  x2="0"  y2="30" stroke="#7bc4ff" stroke-width="1.2" opacity="0.5"/>
-    <!-- Corner brackets --
+    <!-- Corner brackets -->
     <polyline points="-52,-28 -52,-52 -28,-52" fill="none" stroke="#a0d4ff" stroke-width="1.4" opacity="1"/>
     <polyline points="28,-52 52,-52 52,-28"     fill="none" stroke="#a0d4ff" stroke-width="1.4" opacity="1"/>
     <polyline points="52,28 52,52 28,52"         fill="none" stroke="#a0d4ff" stroke-width="1.4" opacity="1"/>
@@ -1759,7 +1803,7 @@ became systems.</h2>
 </div>
 
 <script>
-  window.addEventListener('load', function() {
+   document.addEventListener('DOMContentLoaded', function() {
 
     // ── Scroll reveal ──
     const reveals = document.querySelectorAll('.reveal');
@@ -1786,6 +1830,7 @@ became systems.</h2>
 	    let currentCaps  = [];
 		let currentIndex = 0;
 	  	let zoomEnabled  = true;
+	   	let previousFocus = null;
 		
 		function openLightbox(images, caps, index, enableZoom = true) {
 		  currentSet   = images;
@@ -1798,11 +1843,14 @@ became systems.</h2>
   		  lbImg.style.transformOrigin = 'center center';
 			
 		  showImage();
+		  previousFocus = document.activeElement;
 		  lightbox.classList.add('open');
+		  lbClose.focus();
 		}
 		
 		function showImage() {
 		  lbImg.src = currentSet[currentIndex];
+		  lbImg.alt = currentCaps[currentIndex] || 'Expanded project image';
 		  lbImg.classList.remove('zoomed');
 		  lbCounter.textContent = (currentIndex + 1) + ' / ' + currentSet.length;
 		  document.getElementById('lightbox-caption').textContent = currentCaps[currentIndex] || '';
@@ -1811,6 +1859,7 @@ became systems.</h2>
 		function closeLightbox() {
 		  lightbox.classList.remove('open');
 		  lbImg.classList.remove('zoomed');
+		  previousFocus?.focus();
 		}
 		
 		lbPrev.addEventListener('click', function() {
@@ -1953,12 +2002,14 @@ became systems.</h2>
       });
       cadDetail.querySelector('.cad-open').before(tags);
       cadProgress.style.transform = 'scaleX(' + ((cadIndex + 1) / cadThumbs.length) + ')';
-      cadOpen.onclick = () => {
-        const imgs = Array.from(document.querySelectorAll('#cad-track img')).map(img => img.src);
-        const caps = cadThumbs.map(thumb => thumb.dataset.title);
-        openLightbox(imgs, caps, cadIndex, false);
-      };
     }
+	  
+	cadOpen.addEventListener('click', () => {
+	  const imgs = Array.from(document.querySelectorAll('#cad-track img')).map(img => img.src);
+	  const caps = cadThumbs.map(thumb => thumb.dataset.title);
+	  openLightbox(imgs, caps, cadIndex, false);
+	});
+	  
     function startCadTimer() {
       clearInterval(cadTimer);
       cadTimer = setInterval(() => { if (!cadPaused && !lightbox.classList.contains('open')) updateCad(cadIndex + 1); }, 2800);
@@ -1974,6 +2025,7 @@ became systems.</h2>
     const labelY = document.getElementById('label-y');
     const ring   = document.getElementById('ring-outer');
     if (!cursor || !labelX || !labelY) return;
+	document.body.classList.add('custom-cursor-enabled');
 
     // Rotate the outer ring continuously
     let angle = 0;
