@@ -41,7 +41,7 @@
     /* Added moblie: 18px on mobile, scales to 20px on desktop for better readability */
     font-size: clamp(18px, 1.2vw, 20px);
     line-height: 1.8;
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: auto;
   }
 
   /* ── NAV ── */
@@ -311,9 +311,25 @@
   /* ── ABOUT ── */
   #about .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 80px);
+    grid-template-columns: minmax(0, 1.5fr)minmax(300px, 0.85fr);
+    gap: clamp(32px, 3.5vw, 56px);
     max-width: 1400px;
+    align-items: start;
+  }
+	
+  #about .about-grid > * {
+	    min-width: 0;
+  }
+	
+  #about .about-sidebar {
+	    width: 100%;
+	    min-width: 0;
+  }
+	
+  #about .about-sidebar img {
+	    display: block;
+	    max-width: 100%;
+	    height: auto;
   }
 
   .about-text p {
@@ -321,8 +337,8 @@
     font-size: clamp(18px, 1.2vw, 20px);
     font-weight: 300;
     color: var(--muted);
-    line-height: 1.9;
-    margin-bottom: 20px;
+    line-height: 1.7;
+    margin-bottom: 18px;
   }
 
   .about-text p strong {
@@ -1785,11 +1801,7 @@ became systems.</h2>
     <line x1="8"  y1="0" x2="30"  y2="0" stroke="#7bc4ff" stroke-width="1.2" opacity="0.5"/>
     <line x1="0" y1="-30" x2="0" y2="-8" stroke="#7bc4ff" stroke-width="1.2" opacity="0.5"/>
     <line x1="0" y1="8"  x2="0"  y2="30" stroke="#7bc4ff" stroke-width="1.2" opacity="0.5"/>
-    <!-- Corner brackets -->
-    <polyline points="-52,-28 -52,-52 -28,-52" fill="none" stroke="#a0d4ff" stroke-width="1.4" opacity="1"/>
-    <polyline points="28,-52 52,-52 52,-28"     fill="none" stroke="#a0d4ff" stroke-width="1.4" opacity="1"/>
-    <polyline points="52,28 52,52 28,52"         fill="none" stroke="#a0d4ff" stroke-width="1.4" opacity="1"/>
-    <polyline points="-28,52 -52,52 -52,28"     fill="none" stroke="#a0d4ff" stroke-width="1.4" opacity="1"/>
+    <!-- Corner brackets intentionally omitted -->
     <!-- Centre dot with glow -->
     <circle cx="0" cy="0" r="3.5" fill="none" stroke="#7bc4ff" stroke-width="1" opacity="0.5"/>
     <circle cx="0" cy="0" r="1.8" fill="#ffffff" opacity="1"/>
