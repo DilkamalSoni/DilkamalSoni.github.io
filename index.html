@@ -89,12 +89,19 @@
   /* ── HERO ── */
   #hero {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: center;
+    column-gap: clamp(32px, 4vw, 64px);
     padding: 120px 48px 80px;
     position: relative;
     overflow: hidden;
+  }
+	
+  .hero-content {
+	  grid-column: 1;
+	  min-width: 0;
+	  width: 100%;
   }
 
   .hero-grid-line {
@@ -142,18 +149,18 @@
   }
 
   .hero-desc {
-    /* mobile function for hero description: 18px on mobile, 22px on desktop */
-    font-size: clamp(18px, 1.4vw, 22px);
-    font-weight: 300;
+    /* mobile function for hero description: 18px on mobile, 24px on desktop */
+    font-size: clamp(22px, 1.6vw, 24px);
+    font-weight: 400;
     color: var(--muted);
-    max-width: 1300px;
-    line-height: 1.85;
-    margin-bottom: 48px;
+    max-width: 100%;
+    line-height: 1.7;
+    margin-bottom: 40px;
   }
 
   .hero-desc strong {
     color: var(--text);
-    font-weight: 400;
+    font-weight: 600;
   }
 
   .hero-cta {
@@ -209,11 +216,11 @@
   }
 
   .hero-stats {
-    position: absolute;
-    right: 64px;
-    top: 25%;
-    transform: translateY(-50%);
-    width: 280px;
+    position: static;
+    width: 100%;
+    max-width: 280px;
+    justify-self: end;
+    align-self: center;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -1084,6 +1091,26 @@
     }
   }
 	
+  /* ── HERO RESPONSIVE LAYOUT ── */
+	@media (max-width: 1100px) {
+	    #hero {
+	        grid-template-columns: minmax(0, 1fr);
+	        row-gap: 36px;
+	        align-content: center;
+	    }
+	
+	    .hero-content {
+	        grid-column: 1;
+	    }
+	
+	    .hero-stats {
+	        grid-column: 1;
+	        justify-self: start;
+	        align-self: start;
+	        max-width: 420px;
+	    }
+	}
+	
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
    /* Base size handled now */
@@ -1097,13 +1124,13 @@
     h1 { font-size: clamp(36px, 10vw, 48px); }
     h2 { font-size: clamp(24px, 6vw, 32px); margin-bottom: 32px; }
 
-    .hero-desc { font-size: 16px; }
+    .hero-desc { font-size: 18px; }
 
     .hero-stats {
       position: static;
-      transform: none;
-      width: 100%;
-      margin-top: 40px;
+	  width: 100%;
+	  max-width: 100%;
+	  margin-top: 0;
     }
 
     #about .about-grid,
@@ -1211,23 +1238,26 @@
   <div class="hero-grid-line" style="left: 48px;"></div>
   <div class="hero-grid-line" style="right: 48px;"></div>
 
-  <div class="hero-tag">Mechanical Engineer - Melbourne, AU</div>
+  <div class="hero-content">
 
-  <h1>Dilkamal<br><span>Soni</span></h1>
+	  <div class="hero-tag">Mechanical Engineer - Melbourne, AU</div>
+	
+	  <h1>Dilkamal<br><span>Soni</span></h1>
+	
+	  <p class="hero-desc">
+	    Mechanical engineer with a background in <strong>precision design, technical delivery</strong> 
+		and <strong>hands-on fabrication</strong>, across complex engineering programmes.
+	    Three years of industry experience. Now based in Melbourne, open to design and systems engineering roles.
+		Actively building on that foundation with projects in <strong>motor systems, additive manufacturing, 
+		design for manufacturing skills. </strong>
+	    
+	  </p>
 
-  <p class="hero-desc">
-    Mechanical engineer with a background in <strong>precision design, technical delivery</strong> 
-	and <strong>hands-on fabrication</strong>, across complex engineering programmes.
-    Three years of industry experience. Now based in Melbourne, open to design and systems engineering roles.
-	Actively building on that foundation with projects in <strong>motor systems, additive manufacturing, 
-	design for manufacturing skills. </strong>
-    
-  </p>
-
-  <div class="hero-cta">
-    <a href="#projects" class="btn-primary">View Projects ↓</a>
-    <a href="https://linkedin.com/in/dilkamal-soni" target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn ↗</a>
-  </div>
+	  <div class="hero-cta">
+	    <a href="#projects" class="btn-primary">View Projects ↓</a>
+	    <a href="https://linkedin.com/in/dilkamal-soni" target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn ↗</a>
+	  </div>
+  </div> <!-- End hero-content -->
 
   <div class="hero-stats">
     <div class="stat-panel-label">Profile</div>
