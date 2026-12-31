@@ -318,7 +318,7 @@
   /* ── ABOUT ── */
   #about .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr)minmax(300px, 0.85fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.85fr);
     gap: clamp(32px, 3.5vw, 56px);
     max-width: 1400px;
     align-items: start;
@@ -480,6 +480,19 @@
     margin-top: auto;
   }
 
+  /* Keep project gallery and tags together */
+  .project-card.featured .project-meta {
+      align-self: start;
+  }
+
+  .project-card.featured .project-meta .project-gallery {
+      margin-top: 0;
+  }
+
+  .project-card.featured .project-tags {
+      margin-top: 0;
+  }
+
   .project-content h3 {
     font-family: var(--display);
     font-size: 22px;
@@ -538,45 +551,55 @@
     flex-shrink: 0;
     margin-top: 1px;
   }
-	/* ── GALLERY THUMBNAILS ── */
-	.project-gallery {
-	  display: flex;
-	  gap: 8px;
-	  flex-wrap: wrap;
-	  margin-top: 20px;
-	}
-	
-	.thumb {
-	  width: 80px;
-	  height: 60px;
-	  object-fit: cover;
-	  border: 1px solid var(--border);
-	  cursor: pointer !important;
-	  opacity: 0.75;
-	  transition: opacity 0.2s, border-color 0.2s;
-	}
-	
-	.thumb:hover {
-	  opacity: 1;
-	  border-color: var(--accent);
-	}
-	
-	.thumb-figure {
-	  display: flex;
-	  flex-direction: column;
-	  gap: 4px;
-	  width: 80px;
-	}
-	
-	.thumb-caption {
-	  font-family: var(--mono);
-	  font-size: 9px;
-	  color: var(--muted);
-	  letter-spacing: 0.03em;
-	  line-height: 1.3;
-	  text-align: center;
-	  display: none;
-	}
+  
+  /* ── RESPONSIVE PROJECT GALLERIES ── */
+  .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(100%, clamp(100px, 8vw, 120px)), 1fr)
+      );
+      width: 100%;
+      gap: clamp(6px, 0.8vw, 10px);
+      margin-top: 20px;
+      align-items: start;
+  }
+
+  .thumb-figure {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: auto;
+      min-width: 0;
+  }
+
+  .thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #17191f;
+      border: 1px solid var(--border);
+      cursor: pointer !important;
+      opacity: 0.85;
+      transition: opacity 0.2s, border-color 0.2s;
+  }
+
+  .thumb:hover {
+      opacity: 1;
+      border-color: var(--accent);
+  }
+
+  .thumb-caption {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      text-align: left;
+      display: none;
+  }
 	/* ── LIGHTBOX OVERLAY ── */
 	#lightbox {
 	  display: none;
@@ -740,7 +763,7 @@
   .cad-thumb { position: relative; border: 1px solid var(--border); background: var(--bg2); padding: 7px; text-align: left; cursor: pointer !important; transition: border-color .25s, transform .25s, background .25s; }
   .cad-thumb::before { content: ''; position: absolute; top: -4px; left: 12px; width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; background: var(--bg); z-index: 1; }
   .cad-thumb:hover, .cad-thumb.active { border-color: var(--accent); background: var(--accent-dim); transform: translateY(-3px); }
-  .cad-thumb img { width: 100%; height: 70px; object-fit: contain; background: #17191f; display: block; margin-bottom: 9px; }
+  .cad-thumb img { width: 100%; height: clamp(80px, 8vw, 120px); object-fit: contain; background: #17191f; display: block; margin-bottom: 9px; }
   .cad-thumb-year { font: 10px var(--mono); color: var(--accent2); letter-spacing: .08em; }
   .cad-thumb-title { display: block; color: var(--muted); font: 11px/1.35 var(--body); margin-top: 3px; }
   .cad-progress { height: 2px; background: var(--border); margin-top: 22px; overflow: hidden; }
@@ -947,6 +970,34 @@
     gap: 16px;
     flex-wrap: wrap;
   }
+	/* ── PROJECT DOCUMENT LINKS ── */
+	.project-document-links {
+	    display: flex;
+      flex-direction: column;
+	    align-items: flex-start;
+	    gap: 10px;
+	    margin-top: 10px;
+	}
+	
+	.project-document-links .btn-ghost {
+	    margin: 0 !important;
+	}
+	
+	.document-link-secondary {
+	    font-family: var(--mono);
+	    font-size: 11px;
+	    color: var(--muted);
+	    text-decoration: none;
+	    letter-spacing: 0.04em;
+	    padding: 6px 0;
+	    border-bottom: 1px solid var(--border2);
+	    transition: color 0.2s, border-color 0.2s;
+	}
+	
+	.document-link-secondary:hover {
+	    color: var(--accent2);
+	    border-color: var(--accent);
+	}
 
   /* ── FOOTER ── */
   footer {
@@ -1383,6 +1434,7 @@ became systems.</h2>
     <div class="cad-feature">
       <div class="cad-stage" id="cad-stage">
         <div class="cad-track" id="cad-track">
+		  <div class="cad-slide"><img src="images/full_assembly_exploded_view.png" alt="BLDC Motor Efficiency Testbench"></div>
           <div class="cad-slide"><img src="images/precision_bracket_part_dwg.png" alt="Precision Bracket Study"></div>
           <div class="cad-slide"><img src="images/wall_painter_assembly.png" alt="Autonomous Wall Painting Robot"></div>
           <div class="cad-slide"><img src="images/jet_design_project.jpeg" alt="Jet Design Project"></div>
@@ -1399,10 +1451,11 @@ became systems.</h2>
     </div>
     <div class="cad-timeline" aria-label="CAD project timeline">
       <div class="cad-thumbs">
-        <button class="cad-thumb active" type="button" data-index="0" data-year="2026 · GD&T study" data-title="Precision Bracket Study" data-copy="Conceptual mechanical design project - developed to demonstrate mechanical design, GD&T and manufacturing considerations." data-tags="FreeCAD|AS1100|Geometric Dimensioning and Tolerancing"><img src="images/precision_bracket_part_dwg.png" alt=""></button>
-        <button class="cad-thumb" type="button" data-index="1" data-year="2022 · robotics project" data-title="Autonomous Wall Painting Robot" data-copy="The CAD environment for a 10-metre autonomous wall painting robot. Subsystems were coordinated in SolidWorks and iterated against FEA, fabrication, and field constraints." data-tags="SolidWorks|FEA|Systems design|DFM"><img src="images/wall_painter_assembly.png" alt=""></button>
-        <button class="cad-thumb" type="button" data-index="2" data-year="2021 · jet design project" data-title="Jet Design Project" data-copy="Designed and modeled a functional jet prototype by applying core aerodynamic and propulsion principles during my mechanical engineering degree." data-tags="CATIA V5|Tolerance analysis|Fabrication"><img src="images/jet_design_project.jpeg" alt=""></button>
-        <button class="cad-thumb" type="button" data-index="3" data-year="2020 · first design project" data-title="Pedal Cart Project" data-copy="Designed and manufactured a custom pedal-powered cart, applying core mechanical engineering principles to optimize drivetrain efficiency, structural integrity, and chassis aerodynamics." data-tags="SolidWorks|Design Theory|Pedal Cart"><img src="images/pedal_cart_assembly.png" alt=""></button>
+		<button class="cad-thumb active" type="button" data-index="0" data-year="2026 · Testbench CAD Assembly" data-title="BLDC Motor Efficiency Testbecnh" data-copy="Latest design project - read more about it below." data-tags="Render|SolidWorks Assembly|Exploded View|Drone BLDC Motors"><img src="images/full_assembly_exploded_view.png" alt=""></button>
+        <button class="cad-thumb" type="button" data-index="1" data-year="2026 · GD&T study" data-title="Precision Bracket Study" data-copy="Conceptual mechanical design project - developed to demonstrate mechanical design, GD&T and manufacturing considerations." data-tags="FreeCAD|AS1100|Geometric Dimensioning and Tolerancing"><img src="images/precision_bracket_part_dwg.png" alt=""></button>
+        <button class="cad-thumb" type="button" data-index="2" data-year="2022 · robotics project" data-title="Autonomous Wall Painting Robot" data-copy="The CAD environment for a 10-metre autonomous wall painting robot. Subsystems were coordinated in SolidWorks and iterated against FEA, fabrication, and field constraints." data-tags="SolidWorks|FEA|Systems design|DFM"><img src="images/wall_painter_assembly.png" alt=""></button>
+        <button class="cad-thumb" type="button" data-index="3" data-year="2021 · jet design project" data-title="Jet Design Project" data-copy="Designed and modeled a functional jet prototype by applying core aerodynamic and propulsion principles during my mechanical engineering degree." data-tags="CATIA V5|Tolerance analysis|Fabrication"><img src="images/jet_design_project.jpeg" alt=""></button>
+        <button class="cad-thumb" type="button" data-index="4" data-year="2020 · first design project" data-title="Pedal Cart Project" data-copy="Designed and manufactured a custom pedal-powered cart, applying core mechanical engineering principles to optimize drivetrain efficiency, structural integrity, and chassis aerodynamics." data-tags="SolidWorks|Design Theory|Pedal Cart"><img src="images/pedal_cart_assembly.png" alt=""></button>
       </div>
       <div class="cad-progress"><span id="cad-progress-bar"></span></div>
     </div>
@@ -1424,6 +1477,36 @@ became systems.</h2>
           <span class="status-dot active"></span>
           In progress - 2026
         </div>
+		<div class="project-gallery">
+			<figure class="thumb-figure">
+				<img src="images/bldc-01.png" class="thumb" alt="latest cad design">
+				<figcaption class="thumb-caption">Fig.1 - Latest Iteration (SolidWorks)</figcaption>
+			</figure>
+			<figure class="thumb-figure">
+				<img src="images/bldc-02.png" class="thumb" alt="mount">
+				<figcaption class="thumb-caption">Fig.2 - Mount Design Finalised</figcaption>
+			</figure>
+			<figure class="thumb-figure">
+				<img src="images/bldc-03.png" class="thumb" alt="mount fea">
+				<figcaption class="thumb-caption">Fig.3 - FEA Analysis of Mount</figcaption>
+			</figure>
+			<figure class="thumb-figure">
+				<img src="images/bldc-04.png" class="thumb" alt="pivot arm">
+				<figcaption class="thumb-caption">Fig.4 - Pivot Arm</figcaption>
+			</figure>
+			<figure class="thumb-figure">
+				<img src="images/bldc-05.png" class="thumb" alt="pivot fea">
+				<figcaption class="thumb-caption">Fig.5 - FEA Analysis of Pivot Arm</figcaption>
+			</figure>
+			<figure class="thumb-figure">
+				<img src="images/bldc-06.jpeg" class="thumb" alt="prototype">
+				<figcaption class="thumb-caption">Fig.6 - Previous Prototype</figcaption>
+			</figure>
+			<figure class="thumb-figure">
+				<img src="images/bldc-07.jpeg" class="thumb" alt="soldering power sensor">
+				<figcaption class="thumb-caption">Fig.7 - Power Sensing Design (Soldered)</figcaption>
+			</figure>
+		</div>
         <div class="project-tags">
           <span class="tag">BLDC motors</span>
           <span class="tag">Efficiency mapping</span>
@@ -1455,15 +1538,26 @@ became systems.</h2>
 		    DFX log is available for futher review of current progress; efficiency data, and FEMM results to follow as the build progresses.
 		  </p>
 		</div>
-		<a
-		  class="btn-ghost"
-		  href="pdfs/bldc-motor-testbench-dfx-log.pdf"
-		  target="_blank"
-		  rel="noopener"
-		  style="display:inline-flex;margin-top:8px;"
-		>
-		  View technical document ↗
-		</a>
+    <div class="project-document-links">
+      <a
+        class="btn-ghost"
+        href="pdfs/bldc-motor-testbench-dfx-log.pdf"
+        target="_blank"
+        rel="noopener"
+        style="display:inline-flex;margin-top:8px;"
+      >
+        View technical document ↗
+      </a>
+
+      <a
+        class="document-link-secondary"
+        href="pdfs/dfx-log-archive.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Click here to view archived version ↗
+      </a>
+    </div>
 
       </div>
     </div>
@@ -1476,30 +1570,6 @@ became systems.</h2>
           <span class="status-dot"></span>
           Completed: 2021
         </div>
-        <div class="project-tags">
-          <span class="tag">SolidWorks</span>
-          <span class="tag">FEA</span>
-          <span class="tag">Fabrication</span>
-          <span class="tag">Systems design</span>
-        </div>
-      </div>
-      <div class="project-content">
-        <h3>Autonomous Wall Painting Robot</h3>
-        <div class="project-org">MTR Corporation & Hong Kong University of Science and Technology</div>
-        <p class="project-desc">
-          Designed, analysed, and fabricated the spraying and actuation mechanisms for a
-          <strong>10-metre autonomous wall painting robot</strong> for an industrial renovation application.
-          Full system designed in SolidWorks with structural validation via FEA and Root Cause Failure
-          Analysis. Manufactured by coordinating with Chinese and local suppliers during peak COVID-19
-          restrictions; <strong>four months with no lab access, no deliveries, and no direct supervision</strong>.
-          Demonstrated a working prototype achieving <strong>nearly doubled coverage rate versus manual painting, based on runtime testing</strong>.
-        </p>
-        <ul class="project-results">
-          <li>Reduced scaffolding costs by 41.4% through robot-based access solution</li>
-          <li>20% improvement in operational efficiency through design refinements</li>
-          <li>50% of total project work completed independently and unsupervised</li>
-          <li>Awarded A− grade; recognised for resourcefulness and perseverance under COVID conditions</li>
-        </ul>
 		<div class="project-gallery">
 			<figure class="thumb-figure">
 				<img src="images/robo-1.png" class="thumb" alt="wall painting location">
@@ -1534,6 +1604,30 @@ became systems.</h2>
 				<figcaption class="thumb-caption">Fig.8 - Final Product (Poster Edition)</figcaption>
 			</figure>
 		</div>
+        <div class="project-tags">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">FEA</span>
+          <span class="tag">Fabrication</span>
+          <span class="tag">Systems design</span>
+        </div>
+      </div>
+      <div class="project-content">
+        <h3>Autonomous Wall Painting Robot</h3>
+        <div class="project-org">MTR Corporation & Hong Kong University of Science and Technology</div>
+        <p class="project-desc">
+          Designed, analysed, and fabricated the spraying and actuation mechanisms for a
+          <strong>10-metre autonomous wall painting robot</strong> for an industrial renovation application.
+          Full system designed in SolidWorks with structural validation via FEA and Root Cause Failure
+          Analysis. Manufactured by coordinating with Chinese and local suppliers during peak COVID-19
+          restrictions; <strong>four months with no lab access, no deliveries, and no direct supervision</strong>.
+          Demonstrated a working prototype achieving <strong>nearly doubled coverage rate versus manual painting, based on runtime testing</strong>.
+        </p>
+        <ul class="project-results">
+          <li>Reduced scaffolding costs by 41.4% through robot-based access solution</li>
+          <li>20% improvement in operational efficiency through design refinements</li>
+          <li>50% of total project work completed independently and unsupervised</li>
+          <li>Awarded A− grade; recognised for resourcefulness and perseverance under COVID conditions</li>
+        </ul>
       </div>
     </div>
 
@@ -1545,32 +1639,7 @@ became systems.</h2>
           <span class="status-dot"></span>
           Completed: 2022
         </div>
-        <div class="project-tags">
-          <span class="tag">Photolithography</span>
-          <span class="tag">MATLAB</span>
-          <span class="tag">Precision fabrication</span>
-          <span class="tag">Signal integrity</span>
-        </div>
-      </div>
-      <div class="project-content">
-        <h3>Smart Contact Lens Pressure Sensors</h3>
-        <div class="project-org">Hong Kong University of Science and Technology</div>
-        <p class="project-desc">
-          Fabricated and tested <strong>wireless intraocular pressure (IOP) sensors</strong>
-          embedded in contact lenses for early diagnosis of ocular disease. Sensors produced via
-          photolithography, mould casting, and chemical etching. Signal integrity verified using a
-          <strong>Vector Network Analyser (VNA)</strong>; data captured and processed in MATLAB.
-          The precision fabrication process required maintaining micron-level tolerances across
-          a high-volume batch; directly analogous to the tight manufacturing tolerances required
-          in electric motor winding and lamination assembly.
-        </p>
-        <ul class="project-results">
-          <li>92 samples fabricated and validated for in-vivo hospital testing</li>
-          <li>40% improvement in fabrication efficiency through process optimisation</li>
-          <li>VNA signal integrity validation across full sample batch</li>
-          <li>Samples submitted to hospital authorities for clinical evaluation</li>
-        </ul>
-		  <div class="project-gallery">
+		<div class="project-gallery">
 			  <figure class="thumb-figure">
 				<img src="images/lens-1.png" class="thumb" alt="Intraocular Pressure Testing">
 				<figcaption class="thumb-caption">Fig.1 - Intraocular Pressure Testing Setup</figcaption>
@@ -1596,6 +1665,31 @@ became systems.</h2>
 			  	<figcaption class="thumb-caption">Fig.6 - Signal Integrity verification (via VNA)</figcaption>
 			  </figure>
 		</div>
+        <div class="project-tags">
+          <span class="tag">Photolithography</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">Precision fabrication</span>
+          <span class="tag">Signal integrity</span>
+        </div>
+      </div>
+      <div class="project-content">
+        <h3>Smart Contact Lens Pressure Sensors</h3>
+        <div class="project-org">Hong Kong University of Science and Technology</div>
+        <p class="project-desc">
+          Fabricated and tested <strong>wireless intraocular pressure (IOP) sensors</strong>
+          embedded in contact lenses for early diagnosis of ocular disease. Sensors produced via
+          photolithography, mould casting, and chemical etching. Signal integrity verified using a
+          <strong>Vector Network Analyser (VNA)</strong>; data captured and processed in MATLAB.
+          The precision fabrication process required maintaining micron-level tolerances across
+          a high-volume batch; directly analogous to the tight manufacturing tolerances required
+          in electric motor winding and lamination assembly.
+        </p>
+        <ul class="project-results">
+          <li>92 samples fabricated and validated for in-vivo hospital testing</li>
+          <li>40% improvement in fabrication efficiency through process optimisation</li>
+          <li>VNA signal integrity validation across full sample batch</li>
+          <li>Samples submitted to hospital authorities for clinical evaluation</li>
+        </ul>
       </div>
     </div>
 
@@ -1607,6 +1701,28 @@ became systems.</h2>
           <span class="status-dot"></span>
           Professional - 2023–2025
         </div>
+		<div class="project-gallery">
+			   <figure class="thumb-figure">
+				   <img src="images/gunn-1.png" class="thumb" alt="Sample Report Writing">
+				   <figcaption class="thumb-caption">Fig.1 - Project Report for the Design Phase of the Project</figcaption>
+			   </figure>
+			   <figure class="thumb-figure">
+				   <img src="images/gunn-2.png" class="thumb" alt="Description Tables for Stakeholders">
+				   <figcaption class="thumb-caption">Fig.2 - Description Tables for Stakeholder</figcaption>
+			   </figure>
+			   <figure class="thumb-figure">
+				   <img src="images/gunn-3.png" class="thumb" alt="Specification Details for Contractors">
+				   <figcaption class="thumb-caption">Fig.3 - Technical Specification Details for Contractors (Tendering)</figcaption>
+			   </figure>
+			   <figure class="thumb-figure">
+				   <img src="images/gunn-4.png" class="thumb" alt="Further Details">
+				   <figcaption class="thumb-caption">Fig.4 - Additional Details in Reports/Specifications</figcaption>
+			   </figure>
+			   <figure class="thumb-figure">
+				   <img src="images/gunn-5.png" class="thumb" alt="Design and Calculations using excel">
+				   <figcaption class="thumb-caption">Fig.5 - Design and Calculations of Vertical Transportation using Excel</figcaption>
+			   </figure>
+		</div>
         <div class="project-tags">
           <span class="tag">Project engineering</span>
           <span class="tag">Technical specs</span>
@@ -1633,28 +1749,6 @@ became systems.</h2>
           <li>16% faster documentation turnaround via workflow automation</li>
           <li>15+ process improvement initiatives delivered across multidisciplinary teams</li>
         </ul>
-		   <div class="project-gallery">
-			   <figure class="thumb-figure">
-				   <img src="images/gunn-1.png" class="thumb" alt="Sample Report Writing">
-				   <figcaption class="thumb-caption">Fig.1 - Project Report for the Design Phase of the Project</figcaption>
-			   </figure>
-			   <figure class="thumb-figure">
-				   <img src="images/gunn-2.png" class="thumb" alt="Description Tables for Stakeholders">
-				   <figcaption class="thumb-caption">Fig.2 - Description Tables for Stakeholder</figcaption>
-			   </figure>
-			   <figure class="thumb-figure">
-				   <img src="images/gunn-3.png" class="thumb" alt="Specification Details for Contractors">
-				   <figcaption class="thumb-caption">Fig.3 - Technical Specification Details for Contractors (Tendering)</figcaption>
-			   </figure>
-			   <figure class="thumb-figure">
-				   <img src="images/gunn-4.png" class="thumb" alt="Further Details">
-				   <figcaption class="thumb-caption">Fig.4 - Additional Details in Reports/Specifications</figcaption>
-			   </figure>
-			   <figure class="thumb-figure">
-				   <img src="images/gunn-5.png" class="thumb" alt="Design and Calculations using excel">
-				   <figcaption class="thumb-caption">Fig.5 - Design and Calculations of Vertical Transportation using Excel</figcaption>
-			   </figure>
-		</div>
       </div>
     </div>
 
@@ -1794,10 +1888,10 @@ became systems.</h2>
   <h2>Let's connect.</h2>
   <p>
     Open to mechanical design engineering roles and electric propulsion projects
-    in Melbourne. Always happy to talk motors, systems, or interesting engineering problems.
+    in Melbourne. For professional enquiries, feel free to connect with me on LinkedIn.
   </p>
   <div class="contact-links">
-    <a href="https://linkedin.com/in/dilkamal-soni" target="_blank" rel="noopener noreferrer" class="btn-primary">LinkedIn ↗</a>
+    <a href="https://linkedin.com/in/dilkamal-soni" target="_blank" rel="noopener noreferrer" class="btn-primary" data-goatcounter-click="linkedin-contact">Message me on LinkedIn ↗</a>
   </div>
 </section>
 
